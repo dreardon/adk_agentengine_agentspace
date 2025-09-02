@@ -1,0 +1,5 @@
+notes.txt
+.env
+venvs/
+email_agent/__pycache__
+email_agent/tools/__pycache__
