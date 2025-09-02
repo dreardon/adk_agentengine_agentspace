@@ -3,6 +3,9 @@
 
 **Here is the high-level example and summary for how to deploy an ADK Agent in Agent Engine while Agentspace uses an OAuth grant to search a user's email.**
 
+![OAuth Example](./images/agentspace_oauth.gif)
+
+
 ---
 
 ## **1\. Create OAuth 2.0 Credentials**
@@ -183,7 +186,6 @@ curl -X GET \
 -H "Content-Type: application/json" \
 -H "X-Goog-User-Project: $PROJECT_ID" \
 "https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/collections/default_collection/engines/$APP_ID/assistants/default_assistant/agents/"
-
 
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
