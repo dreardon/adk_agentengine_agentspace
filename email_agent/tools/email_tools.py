@@ -2,7 +2,7 @@ import os
 import httpx
 from google.adk.tools.tool_context import ToolContext
 
-AUTH_ID = os.getenv("AUTH_ID", "adk_agentspace_email")
+AUTH_ID = os.getenv("AUTH_ID", "###REPLACE_AUTH_ID###")
 
 async def get_latest_emails(tool_context: ToolContext, max_results: int = 50) -> str:
     try:
