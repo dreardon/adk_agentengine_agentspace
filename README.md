@@ -3,8 +3,11 @@
 
 **Here is the high-level example and summary for how to deploy an ADK Agent in Agent Engine while Agentspace uses an OAuth grant to search a user's email.**
 
+
 ![OAuth Example](./images/agentspace_oauth.gif)
 
+## Google Disclaimer
+This is not an officially supported Google product
 
 ---
 
@@ -126,7 +129,7 @@ You'll need the REASONING_ENGINE_RESOURCE_NAME that was output from the deployme
 REASONING_ENGINE_RESOURCE_NAME=$(curl -s -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 -H "X-Goog-User-Project: $PROJECT_ID" \
-"https://aiplatform.googleapis.com/v1/projects/$PROJECT_ID/locations/$REGION/reasoningEngines" | grep -B 1 "Email Assistant Agent" | grep -v "Email Assistant Agent"| sed 's/.*"\(.*\)".*/\1/')
+"https://aiplatform.googleapis.com/v1/projects/$PROJECT_ID/locations/$LOCATION/reasoningEngines" | grep -B 1 "Email Assistant Agent" | grep -v "Email Assistant Agent"| sed 's/.*"\(.*\)".*/\1/')
 ```
 
 * **Example curl command**:  
@@ -191,7 +194,7 @@ curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
   -H "X-Goog-User-Project: $PROJECT_ID" \
-  "https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/collections/default_collection/engines/$APP_ID/assistants/default_assistant/agents/1234567898765432123"
+  "https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/collections/default_collection/engines/$APP_ID/assistants/default_assistant/agents/[AGENT_ID]"
 
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
