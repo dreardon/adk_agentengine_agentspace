@@ -201,4 +201,10 @@ curl -X DELETE \
   -H "Content-Type: application/json" \
   -H "X-Goog-User-Project: $PROJECT_ID" \
   "https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/authorizations/$AUTH_ID"
+
+curl -X DELETE \
+  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+  -H "Content-Type: application/json" \
+  -H "X-Goog-User-Project: $PROJECT_ID" \
+  "https://aiplatform.googleapis.com/v1/$REASONING_ENGINE_RESOURCE_NAME"
 ```
