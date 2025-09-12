@@ -125,11 +125,11 @@ Finally, link your deployed code and authorization ID to an agent when registeri
 
 You'll need the REASONING_ENGINE_RESOURCE_NAME that was output from the deployment above, if you failed to capture it, this command should store it successfully.
 
-```
+```shell
 REASONING_ENGINE_RESOURCE_NAME=$(curl -s -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 -H "X-Goog-User-Project: $PROJECT_ID" \
-"https://aiplatform.googleapis.com/v1/projects/$PROJECT_ID/locations/$LOCATION/reasoningEngines" | grep -B 1 "Email Assistant Agent" | grep -v "Email Assistant Agent"| sed 's/.*"\(.*\)".*/\1/')
+"https://aiplatform.googleapis.com/v1/projects/$PROJECT_ID/locations/$LOCATION/reasoningEngines" | jq -r '.reasoningEngines | map(select(.displayName == "Email Assistant Agent")) | max_by(.createTime) | .name')
 ```
 
 * **Example curl command**:  
@@ -184,17 +184,17 @@ curl -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 ## Clean-up
 
 ```shell
-curl -X GET \
+AGENT_ID=$(curl -s -X GET \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 -H "X-Goog-User-Project: $PROJECT_ID" \
-"https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/collections/default_collection/engines/$APP_ID/assistants/default_assistant/agents/"
+"https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/collections/default_collection/engines/$APP_ID/assistants/default_assistant/agents/" | jq -r --arg toolName "$TOOL_NAME"  '.agents[] | select(.displayName == $toolName) | .name')
 
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
   -H "X-Goog-User-Project: $PROJECT_ID" \
-  "https://us-discoveryengine.googleapis.com/v1alpha/projects/$PROJECT_ID/locations/us/collections/default_collection/engines/$APP_ID/assistants/default_assistant/agents/[AGENT_ID]"
+  "https://us-discoveryengine.googleapis.com/v1alpha/$AGENT_ID"
 
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
