@@ -25,7 +25,7 @@ vertexai.init(
 remote_agent = agent_engines.create(
     agent_engine=root_agent,
     display_name="Email Assistant Agent",
-    requirements=["google-cloud-aiplatform[agent_engines,adk]","requests", "httpx"],
+    requirements=['google-cloud-aiplatform[agent_engines,adk]==1.136.0','requests==2.32.5','httpx==0.28.1','pydantic==2.12.5', 'cloudpickle==3.1.2'],
     extra_packages=[
         "./email_agent"
     ],

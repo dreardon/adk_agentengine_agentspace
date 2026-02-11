@@ -1,5 +1,8 @@
 notes.txt
+.adk/
+
 .env
 venvs/
 email_agent/__pycache__
 email_agent/tools/__pycache__
+.DS_Store

@@ -83,6 +83,12 @@ curl -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 ## **4\. Deploy Your Agent to Agent Engine**
 
 Deploy your agent's Python code using the Vertex AI SDK. This packages your logic and tools into a scalable, serverless environment.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python3 deploy.py
+```
 
 * **Example deploy.py script**:  
 
@@ -150,16 +156,18 @@ curl -X POST \
 {
   "displayName": "${TOOL_NAME}",
   "description": "${TOOL_DESCRIPTION}",
+  "authorization_config": {
+    "tool_authorizations": [
+      "${AUTHORIZATION_RESOURCE_NAME}"
+    ]
+  },
   "adk_agent_definition": {
     "tool_settings": {
       "tool_description": "${TOOL_DESCRIPTION}"
     },    
     "provisioned_reasoning_engine": {
       "reasoning_engine": "${REASONING_ENGINE_RESOURCE_NAME}"
-    },
-    "authorizations": [
-      "${AUTHORIZATION_RESOURCE_NAME}"
-    ]
+    }
   }
 }
 EOF
