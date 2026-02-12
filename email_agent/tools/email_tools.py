@@ -6,7 +6,7 @@ AUTH_ID = os.getenv("AUTH_ID", "###REPLACE_AUTH_ID###")
 
 async def get_latest_emails(tool_context: ToolContext, max_results: int = 50) -> str:
     try:
-        access_token = tool_context.state[f"temp:{AUTH_ID}"]
+        access_token = tool_context.state.get(AUTH_ID) 
     except KeyError:
         return "Authorization error: Access token not found. Please re-authorize the agent."
 
